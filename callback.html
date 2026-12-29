@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Yetkilendirme Kodu</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b0b0d; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+    .card { max-width: 640px; width: 100%; background: #16161a; border: 1px solid #2b2b33; border-radius: 16px; padding: 28px; }
+    code { display: block; background: #0b0b0d; padding: 14px; border-radius: 10px; word-break: break-all; margin: 16px 0; color: #38bdf8; font-size: 14px; }
+    button { background: #fe2c55; color: #fff; border: none; border-radius: 10px; padding: 12px 20px; font-weight: 700; cursor: pointer; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>TikTok Yetkilendirme Tamamlandı</h2>
+    <p id="status">Aşağıdaki kodu kopyalayıp sohbete/terminale ver:</p>
+    <code id="codeBox">Kod aranıyor...</code>
+    <button onclick="copyCode()">Kodu Kopyala</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const err = params.get('error');
+    const box = document.getElementById('codeBox');
+    if (code) {
+      box.textContent = code;
+    } else if (err) {
+      document.getElementById('status').textContent = 'Hata: ' + err + ' (' + (params.get('error_description') || '') + ')';
+      box.textContent = window.location.href;
+    } else {
+      box.textContent = 'URL icinde code parametresi bulunamadi.';
+    }
+    function copyCode() {
+      navigator.clipboard.writeText(box.textContent);
+      alert('Kopyalandı!');
+    }
+  </script>
+</body>
+</html>
